@@ -1,0 +1,79 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: mongodb-headless
+  labels:
+    project: roboashop
+    component: mongodb
+    tire: db
+spec:
+  clusterIP: None
+  selector:
+    project: roboashop
+    component: mongodb
+    tire: db
+  ports:
+  - port: 27017
+    protocol: TCP
+    targetPort: 27017
+  
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: mongodb
+  namespace: roboshop
+spec:
+  selector:
+    matchLabels:
+      project: roboashop
+      component: mongodb
+      tire: db
+  serviceName: "mongodb-headless"
+  replicas: 1 # by default is 1
+  minReadySeconds: 10 # by default is 0
+  template:
+    metadata:
+      labels:
+        project: roboashop
+        component: mongodb
+        tire: db
+    spec:
+      containers:
+      - name: mongodb
+        image: vnreddy1234/mongodb:1.0.0
+        ports:
+        - containerPort: 27017
+          name: mongodb-port
+        volumeMounts:
+        - name: mongodb
+          mountPath: /data/db
+  #PVC        
+  volumeClaimTemplates:
+  - metadata:
+      name: mongodb
+    spec:
+      accessModes: [ "ReadWriteOnce" ]
+      storageClassName: "robo-ebs-data"
+      resources:
+        requests:
+          storage: 1Gi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mongodb
+  namepsace: roboshop
+  labels:
+    project: roboashop
+    component: mongodb
+    tire: db
+spec:
+  selector:
+    project: roboashop
+    component: mongodb
+    tire: db  
+  ports:
+    - protocol: TCP
+      port: 27017
+      targetPort: 27017

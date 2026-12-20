@@ -1,0 +1,87 @@
+
+apiVersion: v1
+kind: Secret
+metadata:
+  name: rabbitmq
+  namespace: roboshop
+type: Opaque
+data:
+  RABBITMQ_DEFAULT_USER: cm9ib3Nob3AK
+  RABBITMQ_DEFAULT_PASS: cm9ib3Nob3AxMjMK    
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: rabbitmq-headless
+  namespace: roboshop
+spec:
+  clusterIP: None
+  selector:
+    project: roboshop
+    component: rabbitmq
+    tire: db
+  ports:
+    - protocol: TCP
+      port: 5672
+      targetPort: 5672  
+    
+---
+apiVersion: apps/v1
+kind: StatefullSet
+metadata:
+  name: rabbitmq
+  namespace: roboshop
+  labels:
+    project: roboshop
+    component: rabbitmq
+    tire: db
+spec:
+  replicas: 1
+  serviceName: "rabbitmq-headless"
+  selector:
+    matchLabels:
+      project: roboshop
+      component: rabbitmq
+      tire: db
+  template:
+    metadata:
+      lables:
+        project: roboshop
+        component: rabbitmq
+        tire: db
+    spec:
+      containers:
+        - name: rabbitmq
+          image: rabbitmq:3.13
+          ports:
+            - containerPort: 5672
+          envFrom:
+            - secretRef:
+                name: rabbitmq
+          volumeMounts:
+            - name: rabbitmq-data
+              mountPath: /var/lib/rabbitmq      
+      volumeClaimTemplate:
+        metadata: 
+          name: rabbitmq-data
+        spec:
+          accessModes: [ "ReadWriteOnce" ]
+          storageClassName: "roboshop-ebs"
+          resources:
+            requests:
+              storage: 1Gi    
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: rabbitmq
+  namespace: roboshop
+spec:
+  selector:
+    project: roboshop
+    component: rabbitmq
+    tire: db                       
+  ports:
+    - protocol: TCP
+      port: 5672
+      targetPort: 5672   
