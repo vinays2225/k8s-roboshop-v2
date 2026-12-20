@@ -114,7 +114,7 @@ kind: Deployment
 metadata: 
   name: frontend
   namespace: roboshop
-  labes:
+  labels:
     project: roboshop
     component: frontend
     tire: frontend
@@ -135,17 +135,24 @@ spec:
       containers:
         - name: frontend
           image: vnreddy1234/frontend:1.0.0
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 200m
+              memory: 128Mi
           ports:
             - name: http
               containerPort: 80
-          volumeMount:
-            name: nginx-conf  
-            mountPath: /etc/nginx/nginx.conf
-            subPath: nginx.conf   
-    voluems:
-      - name: nginx-conf
-        configMapRef:
-          name: frontend          
+          volumeMounts:
+            - name: nginx-conf
+              mountPath: /etc/nginx/nginx.conf
+              subPath: nginx.conf
+      volumes:
+        - name: nginx-conf
+          configMap:
+            name: frontend          
 ---
 apiVersion: v1
 kind: Service

@@ -6,37 +6,37 @@ metadata:
   labels:
     project: roboshop
     component: redis
-    tire: db
+    tier: db
 spec:
   clusterIP: None
   selector:
     project: roboshop
     component: redis
-    tire: db
+    tier: db
   ports:
     - protocol: TCP
       port: 6379
-      targetPorts: 6379  
+      targetPort: 6379
 ---
 apiVersion: apps/v1
-kind: StatefullSet
+kind: StatefulSet
 metadata:
   name: redis
-  namesapce: roboshop
+  namespace: roboshop
 spec:
-  serviceName: "redis-headless"
+  serviceName: redis-headless
   replicas: 1
   selector:
     matchLabels:
       project: roboshop
       component: redis
-      tire: db
+      tier: db
   template:
     metadata:
       labels:
         project: roboshop
         component: redis
-        tire: db
+        tier: db
     spec:
       containers:
         - name: redis
@@ -46,16 +46,16 @@ spec:
           volumeMounts:
             - name: redis-data
               mountPath: /data
-      #PVC
-      volumeClaimTemplate:
-        metadata:
-          name: redis-data
-        spec:
-          accessModes: [ "ReadWriteOnce" ]
-          storageClassName: "robo-ebs-data"
-          resources:
-            requests:
-              storage: 1Gi
+  volumeClaimTemplates:
+    - metadata:
+        name: redis-data
+      spec:
+        accessModes:
+          - ReadWriteOnce
+        storageClassName: robo-ebs-data
+        resources:
+          requests:
+            storage: 1Gi
 ---
 apiVersion: v1
 kind: Service
@@ -63,14 +63,14 @@ metadata:
   name: redis
   namespace: roboshop
   labels:
-      project: roboshop
-      component: redis
-      tire: db 
+    project: roboshop
+    component: redis
+    tier: db
 spec:
   selector:
     project: roboshop
     component: redis
-    tire: db                   
+    tier: db
   ports:
     - protocol: TCP
       port: 6379
