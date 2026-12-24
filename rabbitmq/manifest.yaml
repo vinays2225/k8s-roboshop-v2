@@ -61,8 +61,8 @@ spec:
           volumeMounts:
             - name: rabbitmq-data
               mountPath: /var/lib/rabbitmq      
-      volumeClaimTemplate:
-        metadata: 
+      volumeClaimTemplates:
+      - metadata: 
           name: rabbitmq-data
         spec:
           accessModes: [ "ReadWriteOnce" ]
