@@ -29,7 +29,7 @@ metadata:
     component: payment
     tire: backend
 spec:
-  reolicas: 1
+  replicas: 1
   selector:
     matchLabels:
       project: roboshop
