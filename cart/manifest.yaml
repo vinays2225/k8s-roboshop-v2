@@ -97,7 +97,7 @@ spec:
       targetPort: 8080
 ---          
 apiVersion: autoscalling/v1
-kind: HorizontalPodAutoScallor
+kind: HorizontalPodAutoscaler
 metadata:
   name: cart
   namespace: roboshop
