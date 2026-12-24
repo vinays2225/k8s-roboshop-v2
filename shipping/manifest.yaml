@@ -32,7 +32,7 @@ spec:
     spec:
       containers:
         - name: shipping
-          image: vnreddy1234/shippping:1.0.0
+          image: vnreddy1234/shipping:1.0.0
           ports:
             - name: http-port
               containerPort: 8080
