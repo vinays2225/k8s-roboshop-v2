@@ -8,7 +8,7 @@ data:
   REDIS_URL: "redis://redis:6379" 
 ---
 apiVersion: apps/v1
-kind: Deployemnt
+kind: Deployment
 metadata:
   name: user
   namespace: roboshop
@@ -35,7 +35,7 @@ spec:
           image: vnreddy1234/user:1.0.0
           ports:
             - containerPort: 8080
-              name: httpPort
+              name: http-port
           envFrom:
             - configMapRef:
                 name: user
@@ -44,7 +44,7 @@ spec:
           startupProbe:
             httpGet:
               path: /health
-              port: httpPort
+              port: http-port
             periodSeconds: 10
             failureThreshold: 30
             timeoutSeconds: 2
@@ -54,7 +54,7 @@ spec:
           readinessProbe:
             httpGet:
               path: /health
-              port: httpPort
+              port: http-port
             initialDelaySeconds: 0
             periodSeconds: 5
             failureThreshold: 3
@@ -66,19 +66,19 @@ spec:
           livenessProbe:
             httpGet:
               path: /health
-              port: httpPort
+              port: http-port
             initialDelaySeconds: 0
             periodSeconds: 10
             failureThreshold: 3
             successThreshold: 1
             timeoutSeconds: 2  
           resources:
-          requests:
-            cpu: "50m"
-            memory: "128Mi"
-          limits:
-            cpu: "75m"
-            memory: "256Mi"       
+            requests:
+              cpu: "50m"
+              memory: "128Mi"
+            limits:
+              cpu: "75m"
+              memory: "256Mi"       
 ---
 apiVersion: v1
 kind: Service
@@ -106,7 +106,7 @@ spec:
     kind: Deployment
     name: user  
   minReplicas: 1
-  maxreplicas: 10
+  maxReplicas: 10
   metrics:
     - type: Resource
       resource:

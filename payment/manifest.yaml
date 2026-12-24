@@ -46,7 +46,7 @@ spec:
         - name: payment
           image: vnreddy1234/payment:1.0.0
           ports:
-            - name: httpPort
+            - name: http-port
               containerPort: 8080
           envFrom:
             - configMapRef:
@@ -58,7 +58,7 @@ spec:
           startupProbe:
             httpGet:
               path: /health
-              port: httpPort
+              port: http-port
             periodSeconds: 10
             failureThreshold: 30
             timeoutSeconds: 2
@@ -68,7 +68,7 @@ spec:
           readinessProbe:
             httpGet:
               path: /health
-              port: httpPort
+              port: http-port
             initialDelaySeconds: 0
             periodSeconds: 5
             failureThreshold: 3
@@ -80,19 +80,19 @@ spec:
           livenessProbe:
             httpGet:
               path: /health
-              port: httpPort
+              port: http-port
             initialDelaySeconds: 0
             periodSeconds: 10
             failureThreshold: 3
             successThreshold: 1
             timeoutSeconds: 2  
           resources:
-          requests:
-            cpu: "50m"
-            memory: "128Mi"
-          limits:
-            cpu: "75m"
-            memory: "256Mi"       
+            requests:
+              cpu: "50m"
+              memory: "128Mi"
+            limits:
+              cpu: "75m"
+              memory: "256Mi"       
 ---
 apiVersion: v1
 kind: Service
@@ -119,7 +119,7 @@ spec:
     apiVersion: apps/v1
     kind: Deployment
     name: payment
-  minreplicas: 1
+  minReplicas: 1
   maxReplicas: 10
   metrics:
     - type: Resource
