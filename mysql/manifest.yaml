@@ -7,7 +7,7 @@ type: Opaque
 data:
   MYSQL_ALLOW_EMPTY_PASSWORD: "eWVzCg=="  
 ---
-apiVersion: vi
+apiVersion: v1
 kind: Service
 metadata:
   name: mysql-headless
@@ -26,12 +26,12 @@ spec:
     - protocol: TCP
       ports: 3306
       targetPort: 3306
----            
-apiversion: apps/v1
-kind: StatefullSet
+---
+apiVersion: apps/v1
+kind: StatefulSet
 metadata:
   name: mysql
-  namespace: robosshop
+  namespace: roboshop
   labels:
     project: roboshop
     component: mysql
@@ -44,12 +44,12 @@ spec:
       project: roboshop
       component: mysql
       tire: db
-  template: 
+  template:
     metadata:
       labels:
-        project: roboshop
-        component: mysql
-        tire: db        
+        project: "roboshop"
+        component: "mysql"
+        tire: "db"
     spec:
       containers:
         - name: mysql
@@ -57,21 +57,20 @@ spec:
           ports:
             - containerPort: 3306
           volumeMounts:
-            name: mysql-data
-            mountPath: /var/lib/mysql
+            - name: mysql-data
+              mountPath: /var/lib/mysql
           envFrom:
             - secretRef:
                 name: mysql
-      #PVC
-      volumeClaimTemplate:
-        metadata:
-          name: mysql-data
-        spec:
-          accessModes: [ "ReadWriteOnce" ]
-          storageClassName: "robo-ebs-data"
-          resources:
-            requests:
-              storage: 1Gi               
+  volumeClaimTemplates:
+    - metadata:
+        name: mysql-data
+      spec:
+        accessModes: [ "ReadWriteOnce" ]
+        storageClassName: "robo-ebs-data"
+        resources:
+          requests:
+            storage: 1Gi
 ---
 apiVersion: v1
 kind: Service
