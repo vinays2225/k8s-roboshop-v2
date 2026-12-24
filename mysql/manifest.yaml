@@ -24,7 +24,7 @@ spec:
     tire: db
   ports:
     - protocol: TCP
-      ports: 3306
+      port: 3306
       targetPort: 3306
 ---
 apiVersion: apps/v1
