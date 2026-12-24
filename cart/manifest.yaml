@@ -30,56 +30,56 @@ spec:
         project: roboshop
         component: cart
         tire: backend    
-  spec:
-    containers:
-      - name: cart
-        image: vnreddy1234/user:1.0.0
-        ports:
-          - name: http-port
-            containerPort: 8080
-        envFrom:
-          - configMapRef: 
-              name: cart
-        # 1. Runs FIRST. Gives slow apps up to 300s (30 * 10s) to boot.
-        # Liveness and readiness probes are paused until this passes once.
-        startupProbe:
-          httpGet:
-            path: /health
-            port: http-port
-          periodSeconds: 10
-          failureThreshold: 30
-          timeoutSeconds: 2
+    spec:
+      containers:
+        - name: cart
+          image: vnreddy1234/user:1.0.0
+          ports:
+            - name: http-port
+              containerPort: 8080
+          envFrom:
+            - configMapRef: 
+                name: cart
+          # 1. Runs FIRST. Gives slow apps up to 300s (30 * 10s) to boot.
+          # Liveness and readiness probes are paused until this passes once.
+          startupProbe:
+            httpGet:
+              path: /health
+              port: http-port
+            periodSeconds: 10
+            failureThreshold: 30
+            timeoutSeconds: 2
 
-        # 2. Runs AFTER startupProbe passes. Controls Service traffic.
-        # If this fails 3 times, the Pod is removed from LoadBalancer/Service endpoints.
-        readinessProbe:
-          httpGet:
-            path: /health
-            port: http-port
-          initialDelaySeconds: 0
-          periodSeconds: 5
-          failureThreshold: 3
-          successThreshold: 1
-          timeoutSeconds: 2
+          # 2. Runs AFTER startupProbe passes. Controls Service traffic.
+          # If this fails 3 times, the Pod is removed from LoadBalancer/Service endpoints.
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: http-port
+            initialDelaySeconds: 0
+            periodSeconds: 5
+            failureThreshold: 3
+            successThreshold: 1
+            timeoutSeconds: 2
 
-        # 3. Runs AFTER startupProbe passes. Detects deadlocks/crashes.
-        # If this fails 3 times, Kubernetes kills and restarts the container.
-        livenessProbe:
-          httpGet:
-            path: /health
-            port: http-port
-          initialDelaySeconds: 0
-          periodSeconds: 10
-          failureThreshold: 3
-          successThreshold: 1
-          timeoutSeconds: 2  
-        resources:
-          requests:
-            cpu: "50m"
-            memory: "128Mi"
-          limits:
-            cpu: "75m"
-            memory: "256Mi"        
+          # 3. Runs AFTER startupProbe passes. Detects deadlocks/crashes.
+          # If this fails 3 times, Kubernetes kills and restarts the container.
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: http-port
+            initialDelaySeconds: 0
+            periodSeconds: 10
+            failureThreshold: 3
+            successThreshold: 1
+            timeoutSeconds: 2  
+          resources:
+            requests:
+              cpu: "50m"
+              memory: "128Mi"
+            limits:
+              cpu: "75m"
+              memory: "256Mi"        
 ---
 apiVersion: v1
 kind: Service
@@ -100,7 +100,7 @@ apiVersion: autoscalling/v1
 kind: HorizontalPodAutoScallor
 metadata:
   name: cart
-  namespace: roboshoip
+  namespace: roboshop
 spec:
   scaleTargetRef:
     apiVersion: apps/v1
