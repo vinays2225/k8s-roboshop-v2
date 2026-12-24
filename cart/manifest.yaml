@@ -96,7 +96,7 @@ spec:
       port: 8080
       targetPort: 8080
 ---          
-apiVersion: autoscalling/v1
+apiVersion: autoscalling/v2
 kind: HorizontalPodAutoscaler
 metadata:
   name: cart
