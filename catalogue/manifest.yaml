@@ -36,7 +36,7 @@ spec:
             - containerPort: 8080
               name: httpPort
           envFrom:
-            - configMapref:
+            - configMapRef:
                 name: catalogue
           # 1. Runs FIRST. Gives slow apps up to 300s (30 * 10s) to boot.
           # Liveness and readiness probes are paused until this passes once.
@@ -72,18 +72,18 @@ spec:
             successThreshold: 1
             timeoutSeconds: 2  
           resources:
-          requests:
-            cpu: "50m"
-            memory: "128Mi"
-          limits:
-            cpu: "75m"
-            memory: "256Mi"        
+            requests:
+              cpu: "50m"
+              memory: "128Mi"
+            limits:
+              cpu: "75m"
+              memory: "256Mi"        
 ---
 apiVersion: v1
 kind: Service
 metadata:
   name: catalogue
-  naspace: roboshop
+  namespace: roboshop
 spec:
   selector:
     project: roboshop
@@ -100,12 +100,12 @@ metadata:
   name: catalogue
   namespace: roboshop
 spec:
-  scaleTargetref:
+  scaleTargetRef:
     apiVersion: apps/v1
     kind: Deployment
     name: catalogue
   minReplicas: 1
-  maxreplicas: 10
+  maxReplicas: 10
   metrics:
     - type: Resource
       resource:
