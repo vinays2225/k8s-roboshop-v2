@@ -15,13 +15,13 @@ metadata:
   labels:
     project: roboshop
     component: mysql
-    tire: db
+    tier: db
 spec:
   clusterIP: None # represent headless serrvice
   selector: 
     project: roboshop
     component: mysql
-    tire: db
+    tier: db
   ports:
     - protocol: TCP
       port: 3306
@@ -35,7 +35,7 @@ metadata:
   labels:
     project: roboshop
     component: mysql
-    tire: db
+    tier: db
 spec:
   serviceName: "mysql-headless"
   replicas: 1
@@ -43,13 +43,13 @@ spec:
     matchLabels:
       project: roboshop
       component: mysql
-      tire: db
+      tier: db
   template:
     metadata:
       labels:
         project: "roboshop"
         component: "mysql"
-        tire: "db"
+        tier: "db"
     spec:
       containers:
         - name: mysql
@@ -80,12 +80,12 @@ metadata:
   labels:
     project: roboshop
     component: mysql
-    tire: db
+    tier: db
 spec:
   selector:
     project: roboshop
     component: mysql
-    tire: db    
+    tier: db    
   ports:
     - protocol: TCP
       port: 3306

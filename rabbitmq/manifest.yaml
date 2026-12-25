@@ -19,7 +19,7 @@ spec:
   selector:
     project: roboshop
     component: rabbitmq
-    tire: db
+    tier: db
   ports:
     - protocol: TCP
       port: 5672
@@ -80,7 +80,7 @@ spec:
   selector:
     project: roboshop
     component: rabbitmq
-    tire: db                       
+    tier: db                       
   ports:
     - protocol: TCP
       port: 5672

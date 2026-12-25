@@ -14,20 +14,20 @@ metadata:
   labels: 
     project: roboshop
     component: catalogue
-    tire: backend
+    tier: backend
 spec:
   replicas: 1
   selector:
     matchLabels:
       project: roboshop
       component: catalogue
-      tire: backend
+      tier: backend
   template:
     metadata:
       labels:
         project: roboshop
         component: catalogue
-        tire: backend
+        tier: backend
     spec:
       containers:
         - name: catalogue
@@ -88,7 +88,7 @@ spec:
   selector:
     project: roboshop
     component: catalogue
-    tire: backend
+    tier: backend
   ports:  
     - protocol: TCP
       port: 8080
